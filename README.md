@@ -5,8 +5,9 @@ A university lost-and-found backend. Students can browse reports about lost or f
 - [Day 21 — Project idea and domain model](docs/day-21.md)
 - [Day 22 — Architecture and UML diagrams](docs/day-22.md)
 - [Day 23 — Spring Boot and dependency injection](docs/day-23.md)
+- [Day 24 — First REST endpoint](docs/day-24.md)
 
-## Run the Day 23 project
+## Run the project
 
 Use JDK 17 or 21 and Maven 3.6.3 or later.
 
@@ -15,4 +16,8 @@ mvn package
 mvn spring-boot:run
 ```
 
-Startup loads the three report beans and starts the embedded web server. The first HTTP route is scheduled for Day 24.
+Startup loads the three report beans and starts the embedded web server. Send a GET request to see the sample reports.
+
+```bash
+curl -i http://localhost:8080/api/reports
+```
