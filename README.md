@@ -21,3 +21,7 @@ Startup loads the three report beans and starts the embedded web server. Send a 
 ```bash
 curl -i http://localhost:8080/api/reports
 ```
+
+## Campus Point website
+
+Open `http://localhost:8080/` after starting Spring Boot. The page loads the reports from the REST endpoint and provides search and Lost/Found filters. If you start the app on another port, open that port at the root path.

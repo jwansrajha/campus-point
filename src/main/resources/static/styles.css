@@ -1,0 +1,70 @@
+:root {
+    color-scheme: light;
+    font-family: system-ui, sans-serif;
+    color: #18382e;
+    background: #f8f5ee;
+    --forest: #204c3c;
+    --muted: #486057;
+    --line: #dedfd2;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #a64f31; outline-offset: 4px; }
+.shell { width: min(100% - 2rem, 66rem); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner, .board-header, .report-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+.header-inner { min-height: 4.5rem; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; color: inherit; font-weight: 750; text-decoration: none; }
+.brand-mark { width: 1.65rem; height: 1.65rem; border: .4rem solid var(--forest); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.campus { color: var(--muted); font-size: .875rem; }
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: 2rem;
+    padding: clamp(1.6rem, 5vw, 4rem);
+    border-radius: 1.65rem;
+    background: var(--forest);
+    color: #fffdf2;
+}
+.hero h1 { margin: 0; font: 500 clamp(2.7rem, 7.5vw, 5.6rem)/.96 Georgia, serif; letter-spacing: -.045em; }
+.hero p { margin: 1.3rem 0 0; color: #e9efe1; }
+.hero-art { position: absolute; z-index: -1; width: 22rem; aspect-ratio: 1; right: 4%; top: 50%; transform: translateY(-50%); border: 1px solid #91b29b; border-radius: 50%; }
+.hero-art::before, .hero-art::after, .hero-art span { content: ""; position: absolute; border-radius: 50%; border: 1px solid #91b29b; inset: 2.2rem; }
+.hero-art::after { inset: 4.4rem; }
+.hero-art span { inset: 6.3rem; border: 2rem solid #f2bd84; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); }
+.board { padding-block: 2.5rem 4rem; }
+.board h2 { margin: 0; font: 500 clamp(1.8rem, 5vw, 2.6rem)/1.05 Georgia, serif; }
+.search { display: flex; align-items: center; gap: .85rem; padding: .6rem .85rem; width: min(100%, 20rem); border: 1px solid var(--line); border-radius: .8rem; background: #fffdf8; }
+.search input { width: 100%; min-width: 0; border: 0; background: transparent; color: inherit; padding: .3rem; }
+.search-icon { width: .85rem; height: .85rem; border: 2px solid var(--muted); border-radius: 50%; position: relative; flex-shrink: 0; }
+.search-icon::after { content: ""; position: absolute; width: .4rem; height: 2px; background: var(--muted); right: -.3rem; bottom: -.15rem; transform: rotate(45deg); }
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+.filters button, .retry { padding: .48rem .9rem; border: 1px solid var(--line); border-radius: 2rem; background: #fffdf8; color: var(--forest); }
+.filters button[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: white; }
+#feedback { margin: 1rem 0; color: var(--muted); font-size: .9rem; }
+.report-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+.report { background: #fffdf8; border: 1px solid var(--line); border-radius: 1.1rem; padding: clamp(1rem, 3vw, 1.55rem); overflow-wrap: anywhere; }
+.report h3 { margin: 1rem 0 .35rem; font: 600 1.65rem/1.15 Georgia, serif; }
+.description { margin: 0; color: var(--muted); }
+.type { border-radius: 2rem; padding: .28rem .65rem; font-size: .82rem; font-weight: 700; background: #eaece4; }
+.type[data-type="LOST"] { background: #f7e1d2; color: #71351f; }
+.type[data-type="FOUND"] { background: #dbece0; color: #20523b; }
+.status { font-size: .85rem; color: var(--muted); }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 1.2rem 0 0; padding-top: .85rem; border-top: 1px solid var(--line); }
+dt { color: var(--muted); font-size: .8rem; }
+dd { margin: .25rem 0 0; font-size: .9rem; font-weight: 600; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 44rem) {
+    .report-grid { grid-template-columns: 1fr; }
+    .board-header { align-items: flex-start; flex-direction: column; }
+    .hero-art { opacity: .27; right: -10rem; }
+    .campus { text-align: right; }
+}
