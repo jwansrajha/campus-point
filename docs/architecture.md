@@ -8,14 +8,15 @@ Under `backend/src/main/java/ps/campuspoint/`:
 | --- | --- |
 | `controllers` | Handles HTTP requests and returns response DTOs |
 | `services` / `services/impl` | Service contracts and application logic |
-| `repositories` / `repositories/impl` | Data access contracts and the sample in-memory implementation |
-| `domain` | Report model, type, and status; these are not JPA entities yet |
+| `repositories` | Spring Data JPA interfaces for database access |
+| `entities` | JPA entities mapped to PostgreSQL tables |
+| `enums` | Report type and status values |
 | `dtos/response` | Public HTTP response shape |
-| `mappers` | Maps the domain model to the response DTO |
+| `mappers` | Maps the JPA entity to the response DTO |
 
-`GET /api/reports → ReportController → ReportService → DefaultReportService → ReportRepository → InMemoryReportRepository`
+`GET /api/reports → ReportController → ReportService → DefaultReportService → ReportRepository → Hibernate → PostgreSQL`
 
-The service maps domain reports to `ReportResponse` before returning to the controller. When persistent storage is added, put the JPA entities in an `entities` package and add a persistent repository implementation. The front end need not change if the response contract stays the same.
+The service maps persisted reports to `ReportResponse` before returning to the controller. Spring Data implements `ReportRepository` at runtime. The frontend continues to use the same REST response.
 
 ## Frontend: feature and component hierarchy
 

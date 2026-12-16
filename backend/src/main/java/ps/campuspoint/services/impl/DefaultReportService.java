@@ -2,7 +2,9 @@ package ps.campuspoint.services.impl;
 
 import java.util.List;
 
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import ps.campuspoint.dtos.response.ReportResponse;
 import ps.campuspoint.mappers.ReportMapper;
@@ -18,8 +20,9 @@ public class DefaultReportService implements ReportService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<ReportResponse> getReports() {
-        return reportRepository.findAll().stream()
+        return reportRepository.findAll(Sort.by("id")).stream()
                 .map(ReportMapper::toResponse)
                 .toList();
     }

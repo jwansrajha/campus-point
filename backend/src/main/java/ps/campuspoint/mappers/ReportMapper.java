@@ -1,6 +1,6 @@
 package ps.campuspoint.mappers;
 
-import ps.campuspoint.domain.Report;
+import ps.campuspoint.entities.Report;
 import ps.campuspoint.dtos.response.ReportResponse;
 
 public final class ReportMapper {

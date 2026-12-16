@@ -1,9 +1,7 @@
 package ps.campuspoint.repositories;
 
-import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+import ps.campuspoint.entities.Report;
 
-import ps.campuspoint.domain.Report;
-
-public interface ReportRepository {
-    List<Report> findAll();
+public interface ReportRepository extends JpaRepository<Report, Long> {
 }

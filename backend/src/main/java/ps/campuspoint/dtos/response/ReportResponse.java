@@ -1,7 +1,7 @@
 package ps.campuspoint.dtos.response;
 
-import ps.campuspoint.domain.ReportStatus;
-import ps.campuspoint.domain.ReportType;
+import ps.campuspoint.enums.ReportStatus;
+import ps.campuspoint.enums.ReportType;
 
 public record ReportResponse(
         long id,
