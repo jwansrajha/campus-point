@@ -40,3 +40,6 @@ The files live in `src/main/resources/static/`.
 | `js/report-filters.js` | Search and filter reports |
 | `js/report-card.js` | Render one report card |
 | `js/report-board.js` | Load and display reports, and respond to user input |
+| `js/report-images.js` and `images/` | Illustrative photos for the two demo reports |
+
+The photos are examples, not evidence from actual reports. See [image credits](docs/image-credits.md).
