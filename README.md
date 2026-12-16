@@ -25,3 +25,18 @@ curl -i http://localhost:8080/api/reports
 ## Campus Point website
 
 Open `http://localhost:8080/` after starting Spring Boot. The page loads the reports from the REST endpoint and provides search and Lost/Found filters. If you start the app on another port, open that port at the root path.
+
+### Frontend file guide
+
+The files live in `src/main/resources/static/`.
+
+| File or folder | Purpose |
+| --- | --- |
+| `index.html` | Page structure and the report-card template |
+| `css/base.css` | Shared colors, typography, and accessibility defaults |
+| `css/page-layout.css` | Header, hero, and page width |
+| `css/report-board.css` | Cards, search, and filter styles |
+| `js/reports-api.js` | Fetch and validate the API response |
+| `js/report-filters.js` | Search and filter reports |
+| `js/report-card.js` | Render one report card |
+| `js/report-board.js` | Load and display reports, and respond to user input |
