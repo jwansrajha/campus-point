@@ -1,4 +1,4 @@
-package ps.campuspoint.model;
+package ps.campuspoint.domain;
 
 public class Report {
     private final long id;

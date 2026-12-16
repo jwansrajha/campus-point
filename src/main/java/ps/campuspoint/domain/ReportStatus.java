@@ -1,4 +1,4 @@
-package ps.campuspoint.model;
+package ps.campuspoint.domain;
 
 public enum ReportStatus {
     OPEN,

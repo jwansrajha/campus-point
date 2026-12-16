@@ -5,7 +5,7 @@ import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import ps.campuspoint.model.Report;
+import ps.campuspoint.dto.response.ReportResponse;
 import ps.campuspoint.service.ReportService;
 
 @RestController
@@ -18,7 +18,7 @@ public class ReportController {
     }
 
     @GetMapping
-    public List<Report> getReports() {
+    public List<ReportResponse> getReports() {
         return reportService.getReports();
     }
 }
